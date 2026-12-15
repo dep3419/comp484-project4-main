@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!--
+        The viewport meta tag is for responsive design.
+        width=device-width:
+        Makes the webpage match the width of the device.
+        initial-scale=1.0:
+        Sets the initial zoom level to 100%.
+        This allows CSS media queries to work correctly
+        on iPhones, iPads, and desktop computers.
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CSUN Campus Quest | Google Maps Quiz</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!--
+        Load the jQuery library.
+
+        jQuery is used in script.js to:
+        1. Select HTML elements.
+        2. Update the score and question text.
+        3. Add and remove CSS classes.
+        4. Dynamically update the answer history.
+        5. Handle button click events.
+
+        defer ensures the script executes after HTML parsing.
+    -->
+    <script
+        src="https://code.jquery.com/jquery-3.7.1.min.js"
+        defer>
+    </script>
+    <script src="script.js" defer></script>
+
+</head>
+
+<body>
+    <header class="site-header">
+
+        <div class="header-content">
+
+            <p class="eyebrow">COMP 484 • GOOGLE MAPS PROJECT</p>
+
+            <h1>CSUN Campus Quest</h1>
+
+            <p class="subtitle">
+                Explore campus, find buildings, and test your knowledge!
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <!--
+        The main element contains the interactive game.
+        CSS Grid places the quiz panel beside the map on desktop.
+        On smaller screens, media queries change the layout
+        so the quiz panel appears above the map.
+    -->
+    <main class="app-container">
+        <!--
+            This panel contains:
+            - Instructions
+            - Current question
+            - Score
+            - Timer
+            - Feedback
+            - Game controls
+            - High score
+            - Answer history
+        -->
+        <section class="quiz-panel">
+
+            <div class="panel-heading">
+
+                <h2>Campus Map Quiz</h2>
+
+                <p>
+                    Can you find all five locations on the CSUN campus?
+                </p>
+
+            </div>
+
+
+            <!--
+                The desktop version uses double-clicking.
+                
+                The mobile version also supports tapping the same
+                location twice.
+            -->
+            <div class="instructions-box">
+
+                <h3>How to Play</h3>
+
+                <p>
+                    Read the location shown below.
+                    Double-click the correct building on the map.
+                </p>
+
+                <p>
+                    On an iPhone or iPad, tap the same location twice.
+                </p>
+
+                <ul>
+                    <li>
+                        <strong class="green-text">Green:</strong>
+                        Correct answer!
+                    </li>
+
+                    <li>
+                        <strong class="red-text">Red:</strong>
+                        Incorrect answer.
+                    </li>
+                </ul>
+
+            </div>
+
+
+            <!--
+                JavaScript changes the text inside questionText.
+
+                The questionCounter element shows which question
+                the player is currently answering.
+            -->
+            <div class="question-card">
+
+                <p id="questionCounter" class="question-counter">
+                    Question 1 of 5
+                </p>
+
+                <h3>Where is...</h3>
+
+                <p id="questionText" class="question-text">
+                    Press Start Game to begin!
+                </p>
+
+            </div>
+
+
+            <!--
+                These values are updated dynamically using jQuery.
+
+                correctCount:
+                Number of correct answers.
+
+                incorrectCount:
+                Number of incorrect answers.
+
+                timer:
+                Number of seconds elapsed since the game started.
+            -->
+            <div class="scoreboard">
+
+                <div class="stat-box">
+
+                    <span class="stat-label">
+                        ✅ Correct
+                    </span>
+
+                    <span id="correctCount" class="stat-value">
+                        0
+                    </span>
+
+                </div>
+
+
+                <div class="stat-box">
+
+                    <span class="stat-label">
+                        ❌ Incorrect
+                    </span>
+
+                    <span id="incorrectCount" class="stat-value">
+                        0
+                    </span>
+
+                </div>
+
+
+                <div class="stat-box">
+
+                    <span class="stat-label">
+                        ⏱️ Time
+                    </span>
+
+                    <span id="timer" class="stat-value">
+                        00:00
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!--
+                JavaScript changes the message after every answer.
+
+                CSS classes determine the appearance:
+
+                feedback-correct:
+                Green background and text.
+
+                feedback-incorrect:
+                Red background and text.
+
+                The aria-live attribute allows assistive technology
+                to announce updated feedback.
+            -->
+            <div
+                id="feedback"
+                class="feedback-box"
+                role="status"
+                aria-live="polite">
+
+                Your adventure starts here!
+
+            </div>
+
+
+            <!--
+                Start Game:
+                Begins or restarts the quiz.
+
+                Next Question:
+                Appears after an answer is submitted.
+
+                These buttons use type="button" to prevent
+                unintended form submission behavior.
+            -->
+            <div class="button-group">
+
+                <button
+                    id="startButton"
+                    class="primary-button"
+                    type="button">
+
+                    🌟 Start Game
+
+                </button>
+
+
+                <button
+                    id="nextButton"
+                    class="secondary-button"
+                    type="button"
+                    disabled>
+
+                    Next Question →
+
+                </button>
+
+            </div>
+
+
+            <!--
+                The best score is stored in the browser's localStorage.
+
+                JavaScript retrieves the saved result when the page
+                loads and updates the content below.
+            -->
+            <div class="high-score-box">
+
+                <h3>🏆 Personal Best</h3>
+
+                <p id="highScore">
+                    No high score yet.
+                </p>
+
+            </div>
+
+
+            <!--
+                JavaScript adds one list item after each answer.
+
+                This allows the player to review which locations
+                were answered correctly or incorrectly.
+            -->
+            <div class="history-box">
+
+                <h3>📝 Answer History</h3>
+
+                <ul id="answerHistory">
+
+                    <li>
+                        Your answers will appear here.
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </section>
+
+
+        <!--
+            The map is generated by the Google Maps JavaScript API.
+
+            The API places the interactive map inside the element
+            with id="map".
+
+            The actual map settings are configured in script.js.
+        -->
+        <section class="map-panel">
+
+            <div class="map-heading">
+
+                <h2>🗺️ Find the Building!</h2>
+
+                <p>
+                    Double-click the correct location on the map.
+                </p>
+
+            </div>
+
+
+            <!--
+                Google Maps requires a container with a defined
+                width and height.
+
+                CSS provides the dimensions for this element.
+            -->
+            <div
+                id="map"
+                aria-label="Interactive map of the CSUN campus">
+            </div>
+
+
+            <!--
+                The map status provides additional instructions
+                and loading information.
+            -->
+            <p id="mapStatus" class="map-status" role="status">
+                Loading campus map...
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!--
+        This section is hidden until the player finishes all five
+        questions.
+
+        JavaScript removes the hidden attribute when the game ends.
+
+        The dialog displays:
+        - Correct answers
+        - Incorrect answers
+        - Completion time
+        - Final message
+    -->
+    <div id="resultsModal" class="modal-overlay" hidden>
+
+        <section
+            class="results-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="resultsTitle">
+
+            <h2 id="resultsTitle">
+                🎉 Quiz Complete!
+            </h2>
+
+            <p id="resultsMessage">
+                Great job exploring CSUN!
+            </p>
+
+            <p id="finalScore">
+                Score: 0 / 5
+            </p>
+
+            <p id="finalTime">
+                Time: 00:00
+            </p>
+
+            <button
+                id="playAgainButton"
+                class="primary-button"
+                type="button">
+
+                 Play Again
+
+            </button>
+
+        </section>
+
+    </div>
+
+
+    <!--
+        Displays the project name and course information.
+    -->
+    <footer class="site-footer">
+
+        <p>
+            Made for COMP 484 | CSUN Campus Quest 
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
