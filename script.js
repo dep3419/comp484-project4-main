@@ -36,7 +36,7 @@ The key should be restricted in Google Cloud Console to:
 A browser API key is visible in client-side source code.
 Do not treat it as a secret.
 */
-const GOOGLE_MAPS_API_KEY = "AIzaSyCFKrTjUbQqT9FoPaWZryg9QUSGpUDNzQc";
+const GOOGLE_MAPS_API_KEY = "AIzaSyAdlXFoSb-biLqSdTSfWawAU5N3tkBndmY";
 
 
 /*
